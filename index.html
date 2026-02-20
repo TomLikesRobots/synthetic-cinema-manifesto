@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>The Eidolon Manifesto — v1.0</title>
+  <meta name="description" content="The Eidolon Manifesto: a working framework for synthetic cinema (v1.0)." />
+
+  <style>
+    :root{
+      --paper:#f6f2e8;
+      --ink:#151515;
+      --muted:#444;
+      --rule:#c9c2b3;
+      --shadow: rgba(0,0,0,.08);
+      --accent:#1f1f1f;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root{
+        --paper:#0f1113;
+        --ink:#ece7dd;
+        --muted:#b7b0a3;
+        --rule:#2b2f33;
+        --shadow: rgba(0,0,0,.4);
+        --accent:#f2eee6;
+      }
+    }
+
+    /* Typewriter-ish stack without external deps */
+    body{
+      margin:0;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 700px at 10% 5%, rgba(0,0,0,.06), transparent 55%),
+        radial-gradient(900px 500px at 90% 0%, rgba(0,0,0,.05), transparent 60%),
+        linear-gradient(0deg, rgba(0,0,0,.03), rgba(0,0,0,0)),
+        var(--paper);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      line-height:1.55;
+    }
+
+    a{ color:inherit; text-decoration:underline; text-underline-offset: 3px; }
+    a:hover{ opacity:.85; }
+
+    .wrap{
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+
+    .page{
+      background: color-mix(in srgb, var(--paper) 92%, #fff 8%);
+      border: 1px solid var(--rule);
+      box-shadow: 0 12px 40px var(--shadow);
+      border-radius: 14px;
+      padding: 34px 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle paper grain */
+    .page::before{
+      content:"";
+      position:absolute; inset:0;
+      background-image:
+        repeating-linear-gradient(0deg,
+          rgba(0,0,0,.02) 0px,
+          rgba(0,0,0,.02) 1px,
+          transparent 2px,
+          transparent 6px
+        );
+      opacity:.25;
+      pointer-events:none;
+      mix-blend-mode: multiply;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .page::before{ opacity:.18; mix-blend-mode: screen; }
+    }
+
+    header{
+      position: relative;
+      z-index:1;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--rule);
+      margin-bottom: 18px;
+    }
+
+    h1{
+      margin:0 0 6px;
+      font-size: 24px;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+
+    .sub{
+      margin:0;
+      color:var(--muted);
+      font-size: 14px;
+    }
+
+    .meta{
+      margin-top: 14px;
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      color:var(--muted);
+      font-size: 13px;
+    }
+    .chip{
+      border: 1px solid var(--rule);
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--paper) 86%, #fff 14%);
+    }
+
+    main{
+      position: relative;
+      z-index:1;
+    }
+
+    h2{
+      font-size: 15px;
+      margin: 26px 0 10px;
+      letter-spacing:.3px;
+      text-transform: uppercase;
+    }
+
+    p{
+      margin: 10px 0;
+    }
+
+    .lead{
+      margin-top: 12px;
+      font-size: 15px;
+    }
+
+    ul{
+      margin: 10px 0 10px 18px;
+      padding:0;
+    }
+    li{ margin: 6px 0; }
+
+    hr{
+      border:0;
+      border-top: 1px dashed var(--rule);
+      margin: 24px 0;
+    }
+
+    .principles{
+      counter-reset: vow;
+      margin: 10px 0 0;
+      padding:0;
+      list-style:none;
+    }
+    .principles li{
+      counter-increment: vow;
+      margin: 14px 0;
+      padding-left: 0;
+    }
+
+    .vow-title{
+      font-weight: 700;
+    }
+
+    .vow-title::before{
+      content: counter(vow) ". ";
+      font-weight: 700;
+    }
+
+    .vow-desc{
+      margin: 6px 0 0;
+      color: var(--ink);
+    }
+
+    .note{
+      margin-top: 18px;
+      padding: 14px 14px;
+      border: 1px dashed var(--rule);
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--paper) 88%, #fff 12%);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer{
+      position: relative;
+      z-index:1;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--rule);
+      color: var(--muted);
+      font-size: 13px;
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px 18px;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .print{
+      margin-top: 14px;
+      text-align:right;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    button{
+      font-family: inherit;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+    }
+    button:hover{ opacity:.85; }
+
+    @media print{
+      body{ background:white; }
+      .wrap{ padding:0; }
+      .page{
+        box-shadow:none;
+        border: none;
+        border-radius:0;
+        padding: 18mm 16mm;
+      }
+      .print, button{ display:none; }
+      a{ text-decoration:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="page">
+      <header>
+        <h1>The Eidolon Manifesto</h1>
+        <p class="sub">A framework for synthetic cinema</p>
+
+        <div class="meta">
+          <span class="chip"><strong>Version:</strong> 1.0</span>
+          <span class="chip"><strong>Status:</strong> public draft</span>
+          <span class="chip"><strong>Format:</strong> living document</span>
+        </div>
+
+        <p class="lead">
+          AI systems generate images and motion. Cinema requires story, structure, and control.
+          This manifesto proposes a working framework for bridging that gap.
+        </p>
+        <p class="lead">
+          Generative tools expand what is technically possible. They do not automatically produce meaning.
+          Narrative intent must be defined, protected, and enforced throughout the production process.
+        </p>
+
+        <div class="print">
+          <button type="button" onclick="window.print()">Print / PDF</button>
+        </div>
+      </header>
+
+      <main>
+        <h2>Why This Exists</h2>
+        <p>
+          Generative video tools have lowered the barrier to producing images and motion. They have not lowered the
+          difficulty of making coherent cinema.
+        </p>
+        <p>Teams working with AI often encounter the same problems:</p>
+        <ul>
+          <li>Visual drift across scenes</li>
+          <li>Inconsistent character identity</li>
+          <li>Weak emotional beats</li>
+          <li>Over-reliance on spectacle</li>
+          <li>Endless iteration without structural progress</li>
+          <li>Confusion between generation and editing</li>
+        </ul>
+        <p>
+          Traditional film language evolved over more than a century. Synthetic cinema is being invented in real time.
+          There is no shared grammar yet.
+        </p>
+        <p>
+          This document is a working attempt to define production constraints for narrative AI filmmaking.
+          It is not a rejection of experimentation. It is a recognition that without structure, generative systems default to noise.
+        </p>
+
+        <h2>Beyond Imitation</h2>
+        <p>
+          Synthetic cinema is not an attempt to cheaply replicate traditional filmmaking.
+          We are not building digital substitutes for existing production models.
+        </p>
+        <p>Generative systems introduce new affordances:</p>
+        <ul>
+          <li>Impossible camera movement</li>
+          <li>Dynamic environments that evolve in real time</li>
+          <li>Audio-reactive imagery</li>
+          <li>Interactive narrative structures</li>
+          <li>Remixable worlds</li>
+          <li>Fluid perspective and unstable point of view</li>
+        </ul>
+        <p>
+          The goal is not imitation. It is expansion.
+          Structure exists to stabilize story and craft so we can responsibly explore what conventional cinema cannot do.
+        </p>
+
+        <hr />
+
+        <h2>Principles</h2>
+        <ol class="principles">
+          <li>
+            <div class="vow-title">Meaning over beauty.</div>
+            <p class="vow-desc">
+              The machine can generate infinite stunning visuals. Unless an image advances the story and serves the beat, it is useless.
+              The story is sovereign.
+            </p>
+          </li>
+
+          <li>
+            <div class="vow-title">The script must dictate intent.</div>
+            <p class="vow-desc">
+              A traditional screenplay alone is not enough. AI does not interpret subtext; it executes literally.
+              Emotional and visual intent must be written explicitly so there is no ambiguity in execution.
+            </p>
+          </li>
+
+          <li>
+            <div class="vow-title">Human performance anchors emotion.</div>
+            <p class="vow-desc">
+              If prompts fail to land a crucial emotional beat, we do not rely on endless regeneration. We step in.
+              Recorded vocal or physical performance is used to guide the machine when necessary.
+            </p>
+          </li>
+
+          <li>
+            <div class="vow-title">Stress-test the aesthetic.</div>
+            <p class="vow-desc">
+              A visual style is a technical commitment. It must work in motion, in wide shots, and with multiple characters before it is approved.
+              If it cannot be reproduced consistently and efficiently, it is discarded.
+            </p>
+          </li>
+
+          <li>
+            <div class="vow-title">Identity must be absolute.</div>
+            <p class="vow-desc">
+              In a medium where everything morphs, human features must be fixed. Every character is fully designed before a single scene is generated.
+              No improvising identity mid-series.
+            </p>
+          </li>
+
+          <li>
+            <div class="vow-title">Geography must be imposed.</div>
+            <p class="vow-desc">
+              AI does not understand space. We define geography before generation: camera position, character blocking, sightlines, and light direction.
+              Sketches, diagrams, references, or 3D blockouts are valid tools. What matters is a coherent, repeatable layout.
+            </p>
+          </li>
+
+          <li>
+            <div class="vow-title">One frame anchors the scene.</div>
+            <p class="vow-desc">
+              Before motion is generated, a single definitive frame is locked. This establishes lighting, tone, and reality.
+              All subsequent generation must obey this anchor.
+            </p>
+          </li>
+
+          <li>
+            <div class="vow-title">Authority and workflow are singular.</div>
+            <p class="vow-desc">
+              Creative authority must be singular. The pipeline is standardized before production begins.
+              Assets, models, and prompt structures are locked. Artists do not invent workflows mid-production.
+            </p>
+          </li>
+
+          <li>
+            <div class="vow-title">Generation is deliberate.</div>
+            <p class="vow-desc">
+              Generation is a production act, not blind exploration. Thinking happens before the machine is turned on.
+              We plan rigorously so we can recognize and use meaningful accidents.
+            </p>
+          </li>
+
+          <li>
+            <div class="vow-title">Resist the drift.</div>
+            <p class="vow-desc">
+              Characters and worlds must not slowly mutate over time. Object permanence is a promise to the audience.
+            </p>
+          </li>
+
+          <li>
+            <div class="vow-title">Truth beats accuracy.</div>
+            <p class="vow-desc">
+              If an unpredictable generation captures the correct emotion, it is valid.
+              A flawed image that feels right is better than a flawless image that feels empty.
+            </p>
+          </li>
+
+          <li>
+            <div class="vow-title">Embrace meaningful chaos.</div>
+            <p class="vow-desc">
+              The medium is unstable. Texture and atmosphere may breathe. The narrative cannot.
+            </p>
+          </li>
+
+          <li>
+            <div class="vow-title">Do not chase perfection.</div>
+            <p class="vow-desc">
+              Endless regeneration kills momentum. If the beat lands, the shot is done.
+            </p>
+          </li>
+
+          <li>
+            <div class="vow-title">Sound is not secondary.</div>
+            <p class="vow-desc">
+              Sound carries emotion as much as image. Dialogue, silence, score, and texture are defined at the script stage.
+              When AI audio fails, human performance anchors truth. Sound is structural.
+            </p>
+          </li>
+
+          <li>
+            <div class="vow-title">Editing completes the work.</div>
+            <p class="vow-desc">
+              Generations provide the material. The edit defines rhythm, pacing, and emotional flow.
+              Artists focus on delivering clear, consistent footage that serves the script.
+              Structural timing and overall momentum are shaped in the editorial phase.
+            </p>
+          </li>
+
+          <li>
+            <div class="vow-title">Explore what only this medium can do.</div>
+            <p class="vow-desc">
+              Synthetic cinema is not a cost-saving replica of traditional film. It introduces capabilities that did not previously exist:
+              impossible camera movement, unstable perspective, audio-driven imagery, interactive narrative, and remixable worlds.
+              We actively explore these affordances. Structure exists to protect story — not to limit innovation.
+            </p>
+          </li>
+        </ol>
+
+        <hr />
+
+        <h2>Revision Clause</h2>
+        <p>
+          Synthetic cinema is evolving. These principles are working constraints, not permanent law.
+          As tools, workflows, and experience develop, this framework should evolve with them.
+        </p>
+        <p><strong>Version 1.0 marks a starting point, not a conclusion.</strong></p>
+
+        <div class="note">
+          <strong>Contributing:</strong> Open an issue or submit a pull request with proposed changes.
+          Keep suggestions specific (which principle, what change, why). Constructive critique is welcome.
+        </div>
+      </main>
+
+      <footer>
+        <div>
+          <strong>Repository:</strong> <span id="repo">your-username/your-repo</span>
+        </div>
+        <div>
+          <strong>Last updated:</strong> <span id="updated">v1.0</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Optional: auto-fill repo name if hosted on GitHub Pages under standard URL pattern
+    (function(){
+      try{
+        const host = location.hostname;
+        const path = location.pathname.split('/').filter(Boolean);
+        // e.g. https://username.github.io/repo/
+        if(host.endsWith('github.io') && path.length >= 1){
+          const username = host.split('.')[0];
+          const repo = path[0];
+          document.getElementById('repo').textContent = username + '/' + repo;
+        }
+      }catch(e){}
+    })();
+  </script>
+</body>
+</html>
