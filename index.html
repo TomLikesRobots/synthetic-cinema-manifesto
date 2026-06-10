@@ -4,8 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
-  <title>The Eidolon Manifesto — v1.0</title>
-  <meta name="description" content="The Eidolon Manifesto: a working framework for synthetic cinema (v1.0)." />
+  <title>The Eidolon Manifesto — v1.1</title>
+  <meta name="description" content="The Eidolon Manifesto: a personal framework for making AI films that actually work (v1.1)." />
+  <meta property="og:title" content="The Eidolon Manifesto" />
+  <meta property="og:description" content="A personal framework for making AI films that actually work. Lessons learned from synthetic cinema production." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tomlikesrobots.github.io/synthetic-cinema-manifesto/" />
 
   <style>
     :root{
@@ -239,21 +243,22 @@
     <div class="page">
       <header>
         <h1>The Eidolon Manifesto</h1>
-        <p class="sub">A framework for synthetic cinema</p>
+        <p class="sub">A personal framework for making AI films that actually work</p>
 
         <div class="meta">
-          <span class="chip"><strong>Version:</strong> 1.0</span>
-          <span class="chip"><strong>Status:</strong> public draft</span>
+          <span class="chip"><strong>Version:</strong> 1.1</span>
+          <span class="chip"><strong>Status:</strong> working draft</span>
           <span class="chip"><strong>Format:</strong> living document</span>
         </div>
 
         <p class="lead">
-          AI systems generate images and motion. Cinema requires story, structure, and control.
-          This manifesto proposes a working framework for bridging that gap.
+          AI tools can generate images and motion. But cinema needs story, structure, and control
+          — things no model gives you for free.
         </p>
         <p class="lead">
-          Generative tools expand what is technically possible. They do not automatically produce meaning.
-          Narrative intent must be defined, protected, and enforced throughout the production process.
+          I wrote this after too many projects that looked incredible in stills and fell apart as films.
+          These are the constraints I've settled on, at least for now. They're not universal truths.
+          They're what I've learned stops the work from drifting into expensive noise.
         </p>
 
         <div class="print">
@@ -264,44 +269,45 @@
       <main>
         <h2>Why This Exists</h2>
         <p>
-          Generative video tools have lowered the barrier to producing images and motion. They have not lowered the
-          difficulty of making coherent cinema.
+          Generative video has made it trivially easy to produce striking images.
+          It hasn't made it any easier to tell a coherent story.
         </p>
-        <p>Teams working with AI often encounter the same problems:</p>
+        <p>Working with these tools, I kept hitting the same problems:</p>
         <ul>
-          <li>Visual drift across scenes</li>
-          <li>Inconsistent character identity</li>
-          <li>Weak emotional beats</li>
-          <li>Over-reliance on spectacle</li>
-          <li>Endless iteration without structural progress</li>
-          <li>Confusion between generation and editing</li>
+          <li>Visual style drifting across scenes</li>
+          <li>Characters who subtly stop looking like themselves</li>
+          <li>Emotional beats that never quite land</li>
+          <li>Getting seduced by spectacle at the expense of narrative</li>
+          <li>Burning days on iteration without structural progress</li>
+          <li>Confusing "generating more options" with "editing"</li>
         </ul>
         <p>
-          Traditional film language evolved over more than a century. Synthetic cinema is being invented in real time.
-          There is no shared grammar yet.
+          Traditional film language took over a century to develop. Synthetic cinema is being figured out
+          in real time, and there's no shared grammar yet.
         </p>
         <p>
-          This document is a working attempt to define production constraints for narrative AI filmmaking.
-          It is not a rejection of experimentation. It is a recognition that without structure, generative systems default to noise.
+          This is my attempt to write one down — or at least, to write down the constraints that have
+          actually helped me make better work. It's not anti-experimentation. It's a recognition that
+          without some structure, generative tools default to noise.
         </p>
 
         <h2>Beyond Imitation</h2>
         <p>
-          Synthetic cinema is not an attempt to cheaply replicate traditional filmmaking.
-          We are not building digital substitutes for existing production models.
+          This isn't about cheaply replicating traditional filmmaking. I'm not interested in building
+          cut-rate digital substitutes for real production.
         </p>
-        <p>Generative systems introduce new affordances:</p>
+        <p>What excites me is the stuff these tools can do that nothing else can:</p>
         <ul>
           <li>Impossible camera movement</li>
-          <li>Dynamic environments that evolve in real time</li>
+          <li>Environments that evolve in real time</li>
           <li>Audio-reactive imagery</li>
           <li>Interactive narrative structures</li>
           <li>Remixable worlds</li>
-          <li>Fluid perspective and unstable point of view</li>
+          <li>Fluid, unstable point of view</li>
         </ul>
         <p>
-          The goal is not imitation. It is expansion.
-          Structure exists to stabilize story and craft so we can responsibly explore what conventional cinema cannot do.
+          The goal isn't imitation — it's expansion. I use structure to protect the story so I can
+          explore what conventional cinema physically can't do.
         </p>
 
         <hr />
@@ -311,72 +317,79 @@
           <li>
             <div class="vow-title">Meaning over beauty.</div>
             <p class="vow-desc">
-              The machine can generate infinite stunning visuals. Unless an image advances the story and serves the beat, it is useless.
-              The story is sovereign.
+              The machine generates infinite stunning visuals. I've learned that unless an image advances the story
+              and serves the beat, it's worthless — however gorgeous it looks. The story is sovereign.
             </p>
           </li>
 
           <li>
-            <div class="vow-title">The script must dictate intent.</div>
+            <div class="vow-title">The script has to carry intent.</div>
             <p class="vow-desc">
-              A traditional screenplay alone is not enough. AI does not interpret subtext; it executes literally.
-              Emotional and visual intent must be written explicitly so there is no ambiguity in execution.
+              A traditional screenplay isn't enough. AI doesn't read subtext; it executes literally. I now write
+              emotional and visual intent explicitly into the script, because if there's any ambiguity, the machine
+              will find the least interesting interpretation.
             </p>
           </li>
 
           <li>
             <div class="vow-title">Human performance anchors emotion.</div>
             <p class="vow-desc">
-              If prompts fail to land a crucial emotional beat, we do not rely on endless regeneration. We step in.
-              Recorded vocal or physical performance is used to guide the machine when necessary.
+              When prompts fail to land a crucial emotional beat — and they will — I don't burn hours regenerating.
+              I step in. A recorded vocal take or a physical performance reference can guide the machine in ways
+              that no prompt manages alone.
             </p>
           </li>
 
           <li>
-            <div class="vow-title">Stress-test the aesthetic.</div>
+            <div class="vow-title">Stress-test the aesthetic early.</div>
             <p class="vow-desc">
-              A visual style is a technical commitment. It must work in motion, in wide shots, and with multiple characters before it is approved.
-              If it cannot be reproduced consistently and efficiently, it is discarded.
+              A visual style is a technical commitment. Before I lock anything, I test it in motion, in wide shots,
+              with multiple characters. If it can't be reproduced consistently and efficiently, I discard it. This
+              has saved me from beautiful dead ends more times than I can count.
             </p>
           </li>
 
           <li>
-            <div class="vow-title">Identity must be absolute.</div>
+            <div class="vow-title">Lock identity before you generate.</div>
             <p class="vow-desc">
-              In a medium where everything morphs, human features must be fixed. Every character is fully designed before a single scene is generated.
-              No improvising identity mid-series.
+              In a medium where everything morphs, character identity has to be fixed. I fully design every character
+              before a single scene is generated. No improvising identity mid-project — that way lies drift and
+              continuity nightmares.
             </p>
           </li>
 
           <li>
-            <div class="vow-title">Geography must be imposed.</div>
+            <div class="vow-title">Impose geography.</div>
             <p class="vow-desc">
-              AI does not understand space. We define geography before generation: camera position, character blocking, sightlines, and light direction.
-              Sketches, diagrams, references, or 3D blockouts are valid tools. What matters is a coherent, repeatable layout.
+              AI doesn't understand space. I define camera position, character blocking, sightlines, and light direction
+              before generation. Sketches, diagrams, 3D blockouts — format doesn't matter. What matters is a coherent,
+              repeatable spatial layout that the machine can't silently rearrange.
             </p>
           </li>
 
           <li>
             <div class="vow-title">One frame anchors the scene.</div>
             <p class="vow-desc">
-              Before motion is generated, a single definitive frame is locked. This establishes lighting, tone, and reality.
-              All subsequent generation must obey this anchor.
+              Before I generate any motion, I lock a single definitive frame. This establishes lighting, tone, and the
+              reality of the scene. Everything generated after has to obey that anchor.
             </p>
           </li>
 
           <li>
-            <div class="vow-title">Authority and workflow are singular.</div>
+            <div class="vow-title">Singular authority, locked workflow.</div>
             <p class="vow-desc">
-              Creative authority must be singular. The pipeline is standardized before production begins.
-              Assets, models, and prompt structures are locked. Artists do not invent workflows mid-production.
+              I've seen what happens when creative authority is diffused and everyone invents their own pipeline
+              mid-production. It's chaos. The workflow gets standardized before production begins. Assets, models,
+              prompt structures — all locked. No one invents new processes once we're rolling.
             </p>
           </li>
 
           <li>
             <div class="vow-title">Generation is deliberate.</div>
             <p class="vow-desc">
-              Generation is a production act, not blind exploration. Thinking happens before the machine is turned on.
-              We plan rigorously so we can recognize and use meaningful accidents.
+              Generation is a production act, not a slot machine. Thinking happens before the machine is turned on.
+              I plan rigorously specifically so that when a meaningful accident appears, I can recognise it and use
+              it — instead of drowning in options.
             </p>
           </li>
 
@@ -384,54 +397,58 @@
             <div class="vow-title">Resist the drift.</div>
             <p class="vow-desc">
               Characters and worlds must not slowly mutate over time. Object permanence is a promise to the audience.
+              Every time I've let it slide, thinking "it's close enough," I've regretted it.
             </p>
           </li>
 
           <li>
             <div class="vow-title">Truth beats accuracy.</div>
             <p class="vow-desc">
-              If an unpredictable generation captures the correct emotion, it is valid.
-              A flawed image that feels right is better than a flawless image that feels empty.
+              If an unpredictable generation captures the right emotion, it's valid. A flawed image that feels true is
+              better than a flawless image that feels empty. This one took me a while to trust.
             </p>
           </li>
 
           <li>
             <div class="vow-title">Embrace meaningful chaos.</div>
             <p class="vow-desc">
-              The medium is unstable. Texture and atmosphere may breathe. The narrative cannot.
+              The medium is inherently unstable. Texture and atmosphere will breathe and shift — that's fine, sometimes
+              it's beautiful. But the narrative can't. The story stays locked even when the surface moves.
             </p>
           </li>
 
           <li>
-            <div class="vow-title">Do not chase perfection.</div>
+            <div class="vow-title">Don't chase perfection.</div>
             <p class="vow-desc">
-              Endless regeneration kills momentum. If the beat lands, the shot is done.
+              Endless regeneration kills momentum. If the beat lands, the shot is done. Move on. I've lost whole days
+              to the "one more try" loop and the final result was rarely better than the version I had at hour one.
             </p>
           </li>
 
           <li>
-            <div class="vow-title">Sound is not secondary.</div>
+            <div class="vow-title">Sound is structural, not secondary.</div>
             <p class="vow-desc">
-              Sound carries emotion as much as image. Dialogue, silence, score, and texture are defined at the script stage.
-              When AI audio fails, human performance anchors truth. Sound is structural.
+              Sound carries emotion as much as image — sometimes more. I define dialogue, silence, score, and texture
+              at the script stage, not as an afterthought. When AI audio fails (and it does), human performance
+              anchors truth.
             </p>
           </li>
 
           <li>
             <div class="vow-title">Editing completes the work.</div>
             <p class="vow-desc">
-              Generations provide the material. The edit defines rhythm, pacing, and emotional flow.
-              Artists focus on delivering clear, consistent footage that serves the script.
-              Structural timing and overall momentum are shaped in the editorial phase.
+              Generations provide raw material. The edit defines rhythm, pacing, and emotional flow. My job during
+              generation is to deliver clear, consistent footage that serves the script. The structural decisions —
+              timing, momentum, the shape of the whole thing — happen in the edit.
             </p>
           </li>
 
           <li>
             <div class="vow-title">Explore what only this medium can do.</div>
             <p class="vow-desc">
-              Synthetic cinema is not a cost-saving replica of traditional film. It introduces capabilities that did not previously exist:
-              impossible camera movement, unstable perspective, audio-driven imagery, interactive narrative, and remixable worlds.
-              We actively explore these affordances. Structure exists to protect story — not to limit innovation.
+              This is the most important one. Synthetic cinema isn't a cost-saving replica of traditional film.
+              It introduces capabilities that didn't exist before. I actively push into those spaces. Structure
+              exists to protect the story — not to limit what the form can become.
             </p>
           </li>
         </ol>
@@ -440,23 +457,24 @@
 
         <h2>Revision Clause</h2>
         <p>
-          Synthetic cinema is evolving. These principles are working constraints, not permanent law.
-          As tools, workflows, and experience develop, this framework should evolve with them.
+          This medium is evolving fast. These principles are working constraints, not permanent law.
+          As the tools change and I learn more, this framework should change too.
         </p>
-        <p><strong>Version 1.0 marks a starting point, not a conclusion.</strong></p>
+        <p><strong>Version 1.1 is a starting point, not a conclusion.</strong></p>
 
         <div class="note">
-          <strong>Contributing:</strong> Open an issue or submit a pull request with proposed changes.
-          Keep suggestions specific (which principle, what change, why). Constructive critique is welcome.
+          <strong>Contributing:</strong> If you've found something that works — or something here that doesn't —
+          I'd genuinely like to hear it. Open an issue or submit a PR. Keep suggestions specific: which principle,
+          what change, why.
         </div>
       </main>
 
       <footer>
         <div>
-          <strong>Repository:</strong> <span id="repo">your-username/your-repo</span>
+          <strong>Repository:</strong> <span id="repo">tomlikesrobots/synthetic-cinema-manifesto</span>
         </div>
         <div>
-          <strong>Last updated:</strong> <span id="updated">v1.0</span>
+          <strong>Last updated:</strong> <span id="updated">v1.1</span>
         </div>
       </footer>
     </div>
